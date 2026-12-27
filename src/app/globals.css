@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f2f4f3;
+  --border: #e3e6e4;
+  --border-strong: #cdd3cf;
+  --ink: #0f1211;
+  --ink-secondary: #4a524e;
+  --ink-muted: #67706b;
+  --accent: #164a3b;
+  --accent-hover: #1d604d;
+  --accent-soft: #eaf2ef;
+  --accent-border: #bfd5cc;
+  --accent-ink: #ffffff;
+  --status-dot: #1f7a5c;
+  --code-bg: #f1f3f2;
+  --backdrop: rgba(15, 18, 17, 0.45);
+}
+
+.dark {
+  --bg: #0b0e0d;
+  --surface: #111614;
+  --surface-muted: #171d1a;
+  --border: #222a26;
+  --border-strong: #313d37;
+  --ink: #f0f3f1;
+  --ink-secondary: #b6c0bb;
+  --ink-muted: #84908a;
+  --accent: #4ec49a;
+  --accent-hover: #67d3ac;
+  --accent-soft: #13251f;
+  --accent-border: #244a3d;
+  --accent-ink: #07120e;
+  --status-dot: #4ec49a;
+  --code-bg: #171d1a;
+  --backdrop: rgba(0, 0, 0, 0.72);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-ink: var(--accent-ink);
+  --color-status-dot: var(--status-dot);
+  --color-code-bg: var(--code-bg);
+
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dark ::selection {
+  background-color: rgba(78, 196, 154, 0.22);
+  color: #e8fff5;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+/* Crisp custom scrollbars inside drawers/modals */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Subtle architectural dot grid for hero/diagram backdrops */
+.bg-grid-subtle {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-grid-subtle {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
