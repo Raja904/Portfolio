@@ -407,8 +407,8 @@ export default function HomePage() {
                 How I can help your team
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Available for focused freelance engagements, MVP builds, and
-                full-time AI engineering roles.
+                Available for focused freelance engagements, full-stack software
+                builds, and full-time AI engineering roles.
               </p>
             </div>
 
@@ -604,7 +604,7 @@ export default function HomePage() {
                 </h2>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                   Whether it&apos;s an agentic workflow, an LLM evaluation
-                  pipeline, a full-stack AI MVP, or a full-time engineering
+                  pipeline, full-stack AI software, or a full-time engineering
                   role — reach out directly. I respond quickly.
                 </p>
 

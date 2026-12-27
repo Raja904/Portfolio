@@ -503,9 +503,9 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     index: "03",
-    title: "Full-Stack AI MVPs",
+    title: "Full-Stack AI Software",
     description:
-      "End-to-end AI SaaS apps from clean Next.js/React interfaces to secure FastAPI backends, PostgreSQL auth, and cost-efficient cloud deployments.",
+      "End-to-end production software — from clean Next.js/React interfaces to secure FastAPI backends, PostgreSQL auth, and reliable cloud deployments.",
     deliverables: [
       "Next.js, TypeScript & FastAPI apps",
       "Document / OCR processing pipelines",
