@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rajeev Kandpal — AI Engineer & Builder",
     description:
-      "Production agentic AI, LLM evaluations, full-stack AI SaaS, and founder of Achal AI (engine.tryachal.com).",
+      "Production agentic AI, LLM evaluations, full-stack AI software, and founder of Achal AI (tryachal.com).",
     type: "website",
     locale: "en_US",
   },

@@ -107,7 +107,8 @@ export const CURRENT_STARTUP = {
   eyebrow: "Current Startup · Solo Founder",
   name: "Achal AI",
   tagline: "AI Agent Debugging & Human-in-the-Loop Regression Testing",
-  liveUrl: "https://engine.tryachal.com",
+  websiteUrl: "https://tryachal.com",
+  engineUrl: "https://engine.tryachal.com",
   duration: "Focused build · Last 3 months",
   summary:
     "AI agents fail in subtle, multi-step ways that raw observability exports make painful to trace. I'm building Achal AI to let engineering teams upload execution traces, inspect timelines with full context, verify flagged failures with real evidence, and turn confirmed bugs into editable regression tests.",

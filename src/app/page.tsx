@@ -186,7 +186,7 @@ export default function HomePage() {
                     </dt>
                     <dd className="mt-1.5 font-medium text-ink">
                       <a
-                        href={CURRENT_STARTUP.liveUrl}
+                        href={CURRENT_STARTUP.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 underline-offset-4 hover:text-accent hover:underline"
@@ -248,15 +248,26 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <a
-                href={CURRENT_STARTUP.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-hover self-start md:self-auto"
-              >
-                Visit engine.tryachal.com
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+                <a
+                  href={CURRENT_STARTUP.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-hover"
+                >
+                  Visit tryachal.com
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={CURRENT_STARTUP.engineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-border-strong hover:bg-surface-muted"
+                >
+                  Achal Engine
+                  <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" />
+                </a>
+              </div>
             </div>
 
             <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
