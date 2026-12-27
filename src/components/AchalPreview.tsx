@@ -81,7 +81,7 @@ export function AchalPreview({
           <img
             src={current.src}
             alt={current.alt}
-            className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
+            className="block aspect-[16/9] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
           />
         </button>
 
