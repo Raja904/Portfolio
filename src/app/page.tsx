@@ -9,10 +9,10 @@ import {
   Linkedin,
   Mail,
 } from "lucide-react";
+import { AchalPreview } from "@/components/AchalPreview";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { AchalInspectorPreview } from "@/components/ProjectVisual";
 import {
   BLOG_POST,
   CREDENTIALS,
@@ -294,9 +294,7 @@ export default function HomePage() {
 
               {/* Right visual preview + feature grid */}
               <div className="space-y-5 lg:col-span-7">
-                <AchalInspectorPreview
-                  screenshots={CURRENT_STARTUP.screenshots}
-                />
+                <AchalPreview screenshots={CURRENT_STARTUP.screenshots} />
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   {CURRENT_STARTUP.capabilities.slice(0, 4).map((cap) => (

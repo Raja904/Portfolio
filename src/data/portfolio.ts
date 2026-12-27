@@ -7,6 +7,7 @@ export type ProjectCategory =
 export interface ProjectScreenshot {
   src: string;
   alt: string;
+  label?: string;
   caption?: string;
 }
 
@@ -87,13 +88,13 @@ export const PROFILE = {
   headlineStart: "Building reliable",
   headlineItalic: "agentic AI",
   headlineEnd: "from research to production.",
-  bio: "I engineer production multi-agent systems, LLM evaluation harnesses, RAG pipelines, and full-stack AI applications. Previously automated ~60% of L1 enterprise helpdesk workflows at EZAIX Inc. — now solo-building Achal AI to help teams debug and regression-test agents.",
+  bio: "I build production multi-agent systems, train and evaluate ML/NLP models, and ship full-stack AI applications. Previously trained classifiers, built RAG systems, and automated ~60% of L1 enterprise helpdesk workflows at EZAIX Inc. — now solo-building Achal AI to help teams debug and regression-test agents.",
   email: "rajeevk3130@gmail.com",
   location: "India · Remote worldwide",
   educationShort: "B.Tech, IIT Jammu '25",
   status: "Open to select freelance & full-time roles",
   currently: "Solo-building Achal AI",
-  focusAreas: "Agentic AI · LLM Evals · RAG · Full-Stack",
+  focusAreas: "Agentic AI · ML Model Training · LLM Evals · Full-Stack",
   resumePath: "/Rajeev_Kandpal_Resume.pdf",
   socials: {
     github: "https://github.com/raja904",
@@ -152,79 +153,92 @@ export const CURRENT_STARTUP = {
     "Cloud Firestore",
     "Vercel Serverless API",
   ],
-  /** Add screenshots in /public/images/ and reference them here */
-  screenshots: [] as ProjectScreenshot[],
+  screenshots: [
+    {
+      src: "/images/achal-trace-inspector.png",
+      label: "Trace Inspector",
+      alt: "Achal AI Trace Inspector showing a LangGraph execution timeline alongside human-in-the-loop failure review findings",
+      caption:
+        "Split-pane Trace Inspector showing a real LangGraph trace, detected HTTP 404 & repeated tool call findings, and human review actions.",
+    },
+    {
+      src: "/images/achal-regression-test.png",
+      label: "Regression Tests",
+      alt: "Achal AI Regression Tests workspace listing saved test assertions generated from human-confirmed failures",
+      caption:
+        "Confirmed failures automatically converted into editable regression test assertions linked back to their original execution traces.",
+    },
+  ] as ProjectScreenshot[],
 };
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: "make-my-quiz",
     title: "Make My Quiz",
-    subtitle: "AI-Powered PDF-to-Quiz SaaS Platform",
+    subtitle: "AI-Powered PDF-to-Quiz Platform",
     category: "Full-Stack",
     period: "Production Build",
     context: "End-to-End AI SaaS",
-    role: "Full-Stack & AI Engineer (Architecture, Backend, Frontend, DB, DevOps)",
-    statusLabel: "GitHub + Architecture · Screenshots soon",
+    role: "Full-Stack & AI Engineer (Product, Backend, Frontend, Deployment)",
+    statusLabel: "GitHub · Product Overview",
     summary:
-      "Turns native and scanned PDFs into validated, interactive multiple-choice quizzes with instant grading, explanations, and saved history — engineered to run reliably within 512MB RAM cloud limits.",
+      "Turns textbooks, lecture slides, and scanned handouts into validated, interactive multiple-choice quizzes with instant grading, explanations, and saved quiz history.",
     highlightMetrics: [
-      "512MB RAM ceiling",
-      "88 automated tests",
-      "Row-Level Security",
+      "Native & scanned PDFs",
+      "Instant grading & review",
+      "Saved quiz history",
     ],
     stack: [
-      "Next.js 14",
+      "Next.js",
       "TypeScript",
+      "Tailwind CSS",
       "FastAPI",
-      "PyMuPDF",
-      "Ocrad (C)",
-      "RapidOCR",
-      "Groq · Qwen LLM",
+      "LLM Integration",
+      "OCR Support",
       "Supabase",
-      "PostgreSQL RLS",
+      "PostgreSQL",
       "Docker",
     ],
     links: {
       github: "https://github.com/Raja904/quiz-generator",
     },
     problem:
-      "Students and educators spend hours turning dense textbooks, lecture slides, and scanned handouts into practice quizzes. Naive LLM wrappers dump raw PDF text into a single prompt — burning tokens on tables of contents, breaking on scanned pages, hallucinating bad formats, and crashing low-RAM cloud tiers.",
+      "Students, tutors, and training teams spend hours manually converting dense PDFs and scanned notes into practice questions. Most simple AI tools struggle with non-study boilerplate, scanned pages, inconsistent formatting, or missing context.",
     solution: [
-      "Built an in-memory, zero-disk PDF pipeline with PyMuPDF and per-page OCR fallback strictly on sparse/scanned pages (< 30 non-whitespace chars).",
-      "Added two-stage heuristic filtering (page-level and chunk-level) to strip TOC, Index, Copyright, and Bibliography boilerplate before any LLM spend.",
-      "Implemented token-aware overlapping chunking (tiktoken cl100k_base: 1,000 tokens, 100 overlap) with concurrent Groq/Qwen generation (Semaphore=3), strict JSON validation, deduplication, and up to 2 automatic shortfall top-up rounds.",
-      "Delivered Google OAuth via Supabase, JWKS (RS256/ES256) JWT verification, Alembic migrations, PostgreSQL Row-Level Security, and a responsive Next.js 14 dashboard with instant grading and retake history.",
+      "Built a clean web platform where users sign in with Google, upload PDFs, pick custom page ranges and question counts, and generate interactive quizzes in seconds.",
+      "Supports both digital and scanned PDFs while keeping uploaded files out of persistent disk storage and filtering out irrelevant front/back matter before generation.",
+      "Delivers difficulty-tagged questions, shuffled options, instant scoring with color-coded answer review, explanations, one-click export, and a personal history dashboard for retakes.",
+      "Engineered for dependable, cost-efficient cloud deployment with multi-user data isolation and automated test coverage.",
     ],
     engineeringHighlights: [
       {
-        title: "Eliminated OOM crashes on 512MB RAM tiers",
+        title: "Reliable document handling",
         detail:
-          "Designed a swappable abstract OCREngine interface — moving from PyTorch EasyOCR to ONNX RapidOCR, then to a native C Ocrad subprocess (~15MB RAM outside Python's heap) with graceful fallback installation.",
+          "Gracefully processes both native-text and scanned PDFs while focusing generation strictly on meaningful educational content.",
       },
       {
-        title: "Cost & reliability under LLM failure modes",
+        title: "Quality-first question output",
         detail:
-          "Migrated from Mistral/LiteLLM to Groq SDK (Qwen) with 30s timeouts, retries, regex JSON fence stripping, banned-phrase rejection, option shuffling, and optional LangSmith tracing.",
+          "Produces clean, standalone multiple-choice questions with explanations and transparent feedback when a document lacks enough testable material.",
       },
       {
-        title: "Multi-tenant security & portability",
+        title: "Cost-efficient cloud readiness",
         detail:
-          "Protected API and database layers with JWKS JWT verification and PostgreSQL RLS; shipped multi-stage non-root Docker builds, Render/HF configs, and GitHub Actions CI/CD for Azure.",
+          "Architected to run reliably on modest cloud infrastructure with containerized deployments and clean multi-user isolation.",
       },
       {
-        title: "Tested modular architecture",
+        title: "Reusable SaaS blueprint",
         detail:
-          "Clean separation (api → services → repositories → llm/parsers/db) backed by 88 unit tests across 7 pytest modules covering parsing, chunking, validation, and API routes.",
+          "Adaptable to EdTech study apps, tutor assessment builders, or internal onboarding and compliance knowledge checks.",
       },
     ],
     pipeline: [
-      { label: "In-Memory Upload", detail: "Zero disk writes via PyMuPDF stream" },
-      { label: "Per-Page OCR", detail: "Ocrad (C) / RapidOCR on sparse pages" },
-      { label: "Heuristic Filter", detail: "Drops TOC, Index & boilerplate" },
-      { label: "Token Chunking", detail: "tiktoken 1K tokens, 100 overlap" },
-      { label: "Async LLM Calls", detail: "Groq Qwen, Semaphore(3), retries" },
-      { label: "Validate & Dedup", detail: "4 options, top-up pass, RLS save" },
+      { label: "Upload PDF", detail: "Select page range & question count" },
+      { label: "Prepare Content", detail: "Text/OCR extraction & cleanup" },
+      { label: "Generate Quiz", detail: "Difficulty-tagged MCQs & answers" },
+      { label: "Validate Output", detail: "Quality checks & clean formatting" },
+      { label: "Practice & Score", detail: "Interactive UI with explanations" },
+      { label: "Save & Reuse", detail: "Dashboard history & one-click copy" },
     ],
     screenshots: [],
     diagramType: "quiz-pipeline",
@@ -478,13 +492,13 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     index: "02",
-    title: "LLM Evaluation & Debugging",
+    title: "ML Model Training & LLM Evaluation",
     description:
-      "Structured eval harnesses, trace observability, and human-in-the-loop failure analysis so prompt or model changes never silently break production.",
+      "End-to-end model training, custom classifiers, offline error analysis, and structured LLM eval harnesses so models and agents improve measurably.",
     deliverables: [
-      "Eval datasets & LLM-as-a-Judge scoring",
-      "LangSmith / Langfuse trace analysis",
-      "Regression test workflows",
+      "PyTorch & scikit-learn model training",
+      "Eval datasets, calibration & LLM-as-a-Judge",
+      "LangSmith / Langfuse trace regression tests",
     ],
   },
   {
@@ -502,6 +516,21 @@ export const SERVICES: ServiceItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
+    category: "ML Model Training & NLP",
+    items: [
+      "PyTorch",
+      "From-Scratch Training",
+      "Seq2Seq & Transformers",
+      "Supervised Learning",
+      "scikit-learn",
+      "Feature Engineering",
+      "SVM & Classifiers",
+      "BGE Embeddings",
+      "Weights & Biases",
+      "Error Analysis",
+    ],
+  },
+  {
     category: "Generative AI & Agents",
     items: [
       "LangGraph",
@@ -512,53 +541,38 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "LLM-as-a-Judge",
       "LLM Evaluation",
       "LangSmith",
-      "OpenAI / Groq API",
+      "Langfuse",
       "Prompt Engineering",
     ],
   },
   {
-    category: "ML, Deep Learning & NLP",
-    items: [
-      "PyTorch",
-      "Transformers",
-      "Hugging Face",
-      "BGE Embeddings",
-      "scikit-learn",
-      "SVM",
-      "SentencePiece",
-      "Statistical Evaluation",
-      "Error Analysis",
-      "Computer Vision",
-    ],
-  },
-  {
-    category: "Backend, Data & Stores",
+    category: "Data, Stats & Storage",
     items: [
       "Python",
       "SQL (Advanced)",
-      "FastAPI",
-      "Flask",
-      "PostgreSQL (RLS)",
-      "MySQL",
-      "MongoDB",
-      "Pinecone",
-      "Chroma",
+      "Pandas & NumPy",
+      "Statistical Evaluation",
+      "ECE & Brier Calibration",
+      "Dataset Design",
+      "PostgreSQL",
+      "MySQL & MongoDB",
+      "Pinecone / Chroma",
       "Neo4j",
     ],
   },
   {
-    category: "Frontend, Cloud & Ops",
+    category: "Backend, Frontend & Ops",
     items: [
+      "FastAPI",
+      "Flask",
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Microsoft Azure",
       "Docker",
-      "GitHub Actions",
       "Supabase",
-      "Firebase",
-      "Vercel",
+      "Firebase / Vercel",
     ],
   },
 ];

@@ -5,7 +5,6 @@ import {
   FileText,
   GitBranch,
   Globe,
-  Layers,
   ScanText,
   Sparkles,
 } from "lucide-react";
@@ -152,20 +151,20 @@ export function ProjectCardVisual({ project }: { project: ProjectItem }) {
 
   if (project.diagramType === "quiz-pipeline") {
     const nodes = [
-      { icon: FileText, label: "PDF", sub: "In-memory" },
-      { icon: ScanText, label: "OCR", sub: "Ocrad C" },
-      { icon: Layers, label: "Filter", sub: "No TOC" },
-      { icon: Sparkles, label: "Qwen", sub: "Groq API" },
+      { icon: FileText, label: "Upload", sub: "Any PDF" },
+      { icon: ScanText, label: "Extract", sub: "Text & OCR" },
+      { icon: Sparkles, label: "Generate", sub: "MCQs + Keys" },
+      { icon: CheckCircle2, label: "Practice", sub: "Score & Save" },
     ];
 
     return (
       <div className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-lg border border-border bg-surface-muted bg-grid-subtle p-5">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-            Pipeline Architecture
+            Product Workflow
           </span>
           <span className="rounded border border-accent-border bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] text-accent">
-            512MB RAM safe
+            AI Study SaaS
           </span>
         </div>
 
@@ -192,8 +191,8 @@ export function ProjectCardVisual({ project }: { project: ProjectItem }) {
         </div>
 
         <div className="flex items-center justify-between border-t border-border/80 pt-2.5 font-mono text-[10px] text-ink-muted">
-          <span>Supabase Auth · RLS</span>
-          <span>88 pytest tests</span>
+          <span>Google Sign-In · History</span>
+          <span>Instant explanations</span>
         </div>
       </div>
     );
